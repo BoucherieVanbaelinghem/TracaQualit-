@@ -671,7 +671,7 @@ function fsCodeDialog(mode,onOk){
  [].forEach.call(m.querySelectorAll('input'),function(e){e.onkeydown=function(ev){if(ev.key==='Enter')ok()}})}
 
 /* Options (code 1234) : données de test pour essayer l'application comme en production, effaçables en un geste. Tout est marqué sim:true. */
-var OPT_CODE='1234',SIM_COLL=['dlc','releves','productions','recettes','ingredients'];
+var OPT_CODE='1234',SIM_COLL=['dlc','releves','productions','recettes','ingredients','epiprod','epimouv'];
 function simIds(){var r=((D.reglages||{}).sim||{}).ids||{},o={};SIM_COLL.forEach(function(c){var set={};(r[c]||[]).forEach(function(i){set[i]=1});(D[c]||[]).forEach(function(x){if(x.sim)set[x.id]=1});o[c]=Object.keys(set)});return o}
 function simCount(){var o=simIds();return SIM_COLL.reduce(function(n,c){return n+o[c].length},0)}
 function optCodeDialog(){
@@ -737,7 +737,7 @@ function syncDialog(msg){
 
 async function simGenerate(){
  if(!DB){toast('Base partagée indisponible.');return 0}
- var DAY=86400000,now=Date.now(),who='Test',ids={dlc:[],releves:[],productions:[],recettes:[],ingredients:[]},jobs=[],seq=0;
+ var DAY=86400000,now=Date.now(),who='Test',ids={dlc:[],releves:[],productions:[],recettes:[],ingredients:[],epiprod:[],epimouv:[]},jobs=[],seq=0;
  function stamp(daysAgo,h,mi){var d=new Date(now-daysAgo*DAY);d.setHours(h,mi,0,0);return d}
  function add(coll,doc){var id=rid()+(seq++);doc.sim=true;ids[coll].push(id);jobs.push(function(){return put(coll,id,doc)});return id}
  function rel(mod,name,d,lots,extra){var id=rid()+(seq++);var rec=Object.assign({ts:d.getTime(),date:dKey(d),time:pad(d.getHours())+':'+pad(d.getMinutes()),module:mod,refId:'',label:name,itemName:name,moment:'maintenant',momentLabel:'Maintenant',who:who,note:'Donnée de test',status:'ok',qty:1,lots:lots,sim:true},extra||{});ids.releves.push(id);jobs.push(function(){return put('releves',id,rec)});return id}
@@ -779,6 +779,12 @@ async function simGenerate(){
  
  [[2,[0,1]],[1,[2,3]],[0,[0,1,3,5,6,7]]].forEach(function(pd){var d=stamp(pd[0],7,30),items=pd[1].map(function(ri,j){var r=R[ri],rid=ids.recettes[ri];return {recId:rid,name:r[0],cat:'plats cuisines',qty:4+j,comment:'',ingr:pd[0]>0?r[2].map(function(l){var g=GS[l[0]];return {name:l[0],variant:GI[l[0]].variant,lot:(lot2[l[0]]||{}).lot||'',supplier:g[3],prevu:l[1]}}):[],mods:[],controls:[],emb:[]}});
   add('productions',{ts:d.getTime(),date:dKey(d),time:pad(d.getHours())+':'+pad(d.getMinutes()),op:who,who:who,items:items})});
+
+ /* EPI de test : fiches, une entrée initiale et quelques sorties */
+ [['Gants nitrile bleus','Gants','M','Hygiène Pro',0.12,100,300,[40,60,30]],['Gants nitrile bleus','Gants','L','Hygiène Pro',0.12,100,300,[50,40]],['Gants anti-coupure','Gants','L','Hygiène Pro',9.5,3,6,[2,1,1]],['Tablier plastique','Tablier','Unique','Textile Nord',0.35,50,200,[30,25]],['Blouse blanche','Blouse / veste','L','Textile Nord',18.9,4,12,[2,1]],['Pantalon blanc','Pantalon','42','Textile Nord',16.5,3,8,[1]],['Bottes blanches','Chaussures / bottes','42','Sécurité 59',24,2,5,[1]],['Charlotte','Charlotte / coiffe','Unique','Hygiène Pro',0.03,200,1000,[200,150]]].forEach(function(e,i){
+  var pid=add('epiprod',{name:e[0],type:e[1],size:e[2],supplier:e[3],price:e[4],min:e[5],ts:now-40*DAY+i});
+  add('epimouv',{ts:stamp(35,9,0+i).getTime(),date:dKey(stamp(35,9,0)),prod:pid,name:e[0],kind:'in',qty:e[6],who:who,note:'Livraison (test)'});
+  e[7].forEach(function(q,k){var d=stamp(25-k*6-i%3,10,5+k);add('epimouv',{ts:d.getTime(),date:dKey(d),prod:pid,name:e[0],kind:'out',qty:q,who:who,note:['Boucherie','Atelier','Magasin Bergues'][k%3]+' (test)'})})});
  var res=[];for(var i=0;i<jobs.length;i+=10){res=res.concat(await Promise.all(jobs.slice(i,i+10).map(function(f){return f()})))}
  var prev=simIds();SIM_COLL.forEach(function(c){var set={};prev[c].concat(ids[c]).forEach(function(x){set[x]=1});ids[c]=Object.keys(set)});
  await put('reglages','sim',{ids:ids,ts:Date.now(),by:'options'});D.reglages=D.reglages||{};D.reglages.sim={ids:ids};
@@ -787,7 +793,7 @@ async function simGenerate(){
 async function simClear(){
  if(!DB)return 0;var o=simIds(),jobs=[];SIM_COLL.forEach(function(c){o[c].forEach(function(id){jobs.push([c,id])})});
  var n=0;for(var i=0;i<jobs.length;i+=10){var r=await Promise.all(jobs.slice(i,i+10).map(function(j){return drop(j[0],j[1])}));n+=r.filter(Boolean).length}
- var empty={dlc:[],releves:[],productions:[],recettes:[],ingredients:[]};await put('reglages','sim',{ids:empty,ts:Date.now(),by:'options'});D.reglages=D.reglages||{};D.reglages.sim={ids:empty};
+ var empty={dlc:[],releves:[],productions:[],recettes:[],ingredients:[],epiprod:[],epimouv:[]};await put('reglages','sim',{ids:empty,ts:Date.now(),by:'options'});D.reglages=D.reglages||{};D.reglages.sim={ids:empty};
  SIM_COLL.forEach(function(c){D[c]=(D[c]||[]).filter(function(x){return !x.sim})});kick();return n}
 function fsLeave(){fsSetPref(false);fsExit();render();toast('Plein écran désactivé sur cette tablette.')}
 function fsAskExit(){if(!DB){fsLeave();return}if(!fsCode())fsCodeDialog('set',fsLeave);else fsCodeDialog('ask',fsLeave)}
@@ -795,7 +801,7 @@ function header(){
  if(!S.profile)return (!DB?'<div class="banner">Données partagées indisponibles. Ouvrez ce lien depuis l’application Claude, avec le compte de l’entreprise.</div>':'')+(DBERR?'<div class="banner">Erreur de lecture de la base ('+esc(DBERR)+'). Rechargez la page.</div>':'');
  var back=S.screen!=='home'&&S.profile?'<button class="btn" data-a="home" aria-label="Retour à l’accueil">← Accueil</button>':'';
  var who=S.profile?'<button class="btn ghost who" data-a="switch"><span class="dot">'+esc(S.profile[0])+'</span>'+esc(S.profile)+'</button>':'';
- return '<header class="bar">'+back+'<div class="brand">Qualité Vanbaelinghem<small>Autocontrôles · PMS · v10.42-b</small></div><div class="spacer"></div><div class="clock"><span id="cdate"></span><b class="num" id="ctime"></b></div>'+fsBtn()+'<button class="btn ghost" data-a="go" data-v="assist" aria-label="Assistance" title="Assistance"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-1.5 2-4 2"/></svg></button><button class="btn ghost theme" data-a="theme" aria-label="Changer le thème (clair / sombre)" title="Clair / sombre">'+themeIcon()+'</button>'+who+'</header>'+
+ return '<header class="bar">'+back+'<div class="brand">Qualité Vanbaelinghem<small>Autocontrôles · PMS · v10.42-c</small></div><div class="spacer"></div><div class="clock"><span id="cdate"></span><b class="num" id="ctime"></b></div>'+fsBtn()+'<button class="btn ghost" data-a="go" data-v="assist" aria-label="Assistance" title="Assistance"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-1.5 2-4 2"/></svg></button><button class="btn ghost theme" data-a="theme" aria-label="Changer le thème (clair / sombre)" title="Clair / sombre">'+themeIcon()+'</button>'+who+'</header>'+
   (!DB?'<div class="banner">Données partagées indisponibles. Ouvrez ce lien depuis l’application Claude, avec le compte de l’entreprise.</div>':'')+
   (DBERR?'<div class="banner">Erreur de lecture de la base ('+esc(DBERR)+'). Rechargez la page.</div>':'');
 }
@@ -823,7 +829,7 @@ function vWho(){
  var names=D.profils.length?D.profils.slice().sort(byName).map(function(p){return p.name}):['Boucherie','Traiteur','Julien','Nettoyage'];
  var st=whoStats(),R=124,C=2*Math.PI*R,off=C*(1-st.pct/100);
  var d=new Date(),dl=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});dl=dl.charAt(0).toUpperCase()+dl.slice(1);
- return '<div class="whoscreen"><aside class="whopanel">'+fsBtn()+'<button class="btn ghost theme" data-a="theme" aria-label="Changer le thème (clair / sombre)" title="Clair / sombre">'+themeIcon()+'</button>'+'<div class="whologo">Qualité<br>Vanbaelinghem</div><div style="font-size:.8rem;opacity:.75;margin-top:-6px">v10.42-b</div><div class="whodate" id="pdate">'+esc(dl)+'</div><div class="whotime num" id="ptime">'+pad(d.getHours())+':'+pad(d.getMinutes())+'</div>'+
+ return '<div class="whoscreen"><aside class="whopanel">'+fsBtn()+'<button class="btn ghost theme" data-a="theme" aria-label="Changer le thème (clair / sombre)" title="Clair / sombre">'+themeIcon()+'</button>'+'<div class="whologo">Qualité<br>Vanbaelinghem</div><div style="font-size:.8rem;opacity:.75;margin-top:-6px">v10.42-c</div><div class="whodate" id="pdate">'+esc(dl)+'</div><div class="whotime num" id="ptime">'+pad(d.getHours())+':'+pad(d.getMinutes())+'</div>'+
  '<div class="ring"><svg viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="'+R+'" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="14"/><circle cx="140" cy="140" r="'+R+'" fill="none" stroke="#7fd69a" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 140 140)"/></svg><div class="ringin"><b class="num">'+st.pct+'%</b><span>du planning du<br>jour réalisé</span></div></div>'+
  '<div class="wholate">'+ic('plan')+'<span>'+(st.late?'Vous avez '+st.late+' tâche'+(st.late>1?'s':'')+' en retard':'Aucune tâche en retard')+'</span></div>'+
  '<div class="whobtns"><button class="wb" data-a="wnet"><span class="wc">'+ic('wifi')+(DB?'<i class="wd"></i>':'')+'</span>'+(DB?(window.QVSYNC?QVSYNC.label():'Connecté'):'Hors ligne')+'</button><button class="wb" data-a="wsupp"><span class="wc">'+ic('help')+'</span>Assistance</button><button class="wb" data-a="wopt"><span class="wc">'+ic('gear')+'</span>Options</button></div></aside>'+
