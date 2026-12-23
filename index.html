@@ -6,7 +6,7 @@
 <title>Qualité Vanbaelinghem</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
-<script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("qv-theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<script>try{if(!localStorage.getItem("qv-theme-v2")){localStorage.setItem("qv-theme","light");localStorage.setItem("qv-theme-v2","1")}document.documentElement.setAttribute("data-theme",localStorage.getItem("qv-theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <style>
 /* Layout: tablet landscape app. Sticky bar, one working screen, modal sheet per saisie. Data shared through db. */
 /* Thème clair = palette ePackPro (barre vert sapin, fond menthe, onglet actif orange). Thème sombre = même famille de verts. Choix mémorisé (qv-theme). */
@@ -79,7 +79,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .col h2{font-size:1.15rem;display:flex;gap:10px;align-items:center;margin-bottom:10px}
 .group{background:var(--surface-2);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .group>h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:2px 4px;font-family:var(--f-body)}
-.stack{display:flex;flex-direction:column;gap:10px}
+
 .empty{padding:28px;border:1.5px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center}
 .whoscreen{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:28px;min-height:calc(100vh - 24px);padding:12px 0}
 .whopanel{background:#345a52;color:#fff;border-radius:32px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
@@ -115,10 +115,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .pcol{padding:0}.pcol h2{font-size:1.4rem;margin:6px 4px 18px;justify-content:center}.pgrp{background:#cfeAd6;border-radius:28px;padding:16px;margin-bottom:16px}.pgrp h3{text-align:center;font-size:1.05rem;margin:6px 0 16px;color:#2f5a4a}.pnone{background:#cfeAd6;border-radius:28px;padding:26px 18px;text-align:center;color:#2f5a4a}.pnone svg{display:block;margin:0 auto 12px}.pnone b{display:block;font-size:1.1rem;margin-bottom:8px}
 .pcard{display:flex;flex-direction:column;gap:14px;width:100%;text-align:left;background:#fff;border:0;border-radius:18px;padding:16px;margin-bottom:10px;box-shadow:var(--shadow)}.pcard b{font-size:1.05rem}
 .prow{display:flex;align-items:center;justify-content:space-between;gap:10px}.pdate{background:#e6e9ec;border-radius:10px;padding:6px 12px;font-weight:700;font-size:.92rem;white-space:nowrap}.pdate.late{background:#f6d5dc;color:#8a1c2e}
-.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:760px}
-.hello{max-width:760px;margin:28px 0 18px}
-.hello h1{font-size:2rem}
-.hello p{color:var(--muted);margin:6px 0 0}
+
+
+
+
 table{border-collapse:collapse;width:100%;min-width:760px}
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;font-size:.92rem}
 th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface-2);position:sticky;top:0}
@@ -142,7 +142,7 @@ th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mu
 .side h2{font-size:1.05rem;display:flex;gap:10px;align-items:center}
 .sess{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);text-align:left;width:100%}
 .qty{position:absolute;top:8px;right:8px;min-width:30px;height:30px;padding:0 9px;border-radius:15px;background:var(--accent);color:var(--accent-ink);font-weight:700;display:grid;place-items:center}
-.minus{position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:1.2rem}
+
 /* thème : barre, onglets, reprises ePackPro */
 body::before{background:var(--bar)}
 header.bar{background:var(--bar);color:var(--bar-ink);margin-inline:-16px;padding:12px 16px;border-radius:0 0 18px 18px}
@@ -257,7 +257,7 @@ label.f{display:block;font-size:.85rem;color:var(--muted);margin-bottom:6px;font
 input[type=date],input[type=text],input[type=number],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:50px}
 textarea{min-height:110px;resize:vertical}
 .fields{display:grid;gap:14px}
-.fields.three{grid-template-columns:repeat(3,1fr)}
+
 .photo{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px}
 .photos{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .photos figure{margin:0;position:relative}
@@ -283,6 +283,7 @@ textarea{min-height:110px;resize:vertical}
 @media (max-width:700px){.cvm{flex-direction:column}.cvl{flex:0 0 55%}}
 .aspage .tabs{margin-top:6px}.ascols{display:flex;gap:26px;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding-top:8px}.ascol{flex:1 1 340px;max-width:540px;display:flex;flex-direction:column;gap:22px}.ascard{background:#fff;border-radius:26px;padding:26px 30px;box-shadow:0 1px 3px rgba(0,0,0,.06);color:#2f5a4a}.ascard h2{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:1.3rem;color:#2f5a4a}.astxt{text-align:center;color:#555;line-height:1.5}.asd{display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-size:1.05rem}.asd span{color:#666}.asrow{display:flex;align-items:center;gap:16px;padding:12px 0}.asri{width:32px;color:#2f5a4a;display:flex;justify-content:center}.asrt{flex:1;display:flex;flex-direction:column;text-align:left}.asrt b{font-weight:500;font-size:1.15rem;color:#2f5a4a}.asrt small{color:#777;font-size:.95rem;font-weight:400}.astag{background:#e1f4e7;color:#2f6f4a;font-weight:700;border-radius:10px;padding:8px 14px;font-size:.95rem}.astag.no{background:#fdeceb;color:#b3261e}
 .asimp{max-width:680px;margin:0 auto;text-align:center;padding-top:18px}.asimp h2{color:#2f5a4a;font-size:1.8rem;margin:10px 0}.asimp p{color:#666}.asp{display:flex;align-items:center;gap:16px;width:100%;background:#fff;border:3px solid transparent;border-radius:999px;padding:10px 20px 10px 10px;margin:14px 0;text-align:left}.asp.on{border-color:#2f5a4a}.aspi{width:80px;height:80px;border-radius:26px;background:#e6f7fd;display:flex;align-items:center;justify-content:center;font-size:2rem}.assz{background:#d9dcec;color:#2a2f7a;font-weight:700;border-radius:12px;padding:8px 14px}.asact{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.scpage{max-width:900px;margin:0 auto}.scbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 18px}.scbar input{flex:1;min-width:200px;min-height:52px}.scbtn{min-height:56px;font-size:1.1rem}.scor{color:var(--muted)}.scard{background:#fff;border-radius:22px;padding:20px 24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);color:#2f5a4a}.schead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.scname{font-size:1.4rem;font-weight:700}.scpill{background:#e1f4e7;color:#2f6f4a;font-weight:700;border-radius:999px;padding:8px 16px;white-space:nowrap}.scrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eef2ef}.scrow span{color:#555;text-align:right}.scsub{margin:16px 0 6px;font-size:1.05rem}.scing{background:#f4f8f5;border-radius:14px;padding:12px 14px;margin:8px 0}.screc{margin-top:4px;font-size:.92rem;color:#2f6f4a;background:#e1f4e7;border-radius:8px;padding:6px 10px}
 .lstp{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0;background:rgba(120,140,130,.14);border-radius:16px;padding:14px 16px}.lpill{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px 6px;color:#1f3d36}.lpill .btn{border:0;background:none;font-size:1.4rem;min-height:40px;color:#1f3d36}.lvig{margin-top:16px;display:flex;justify-content:center;background:#e4f3f8;border-radius:18px;padding:22px 16px}.sheet.drawer .label-prev{border:0;padding:0;font-size:1rem}.sheet.drawer .label-prev>b{display:none}.sheet.drawer .tabs{justify-content:space-around}.sheet.drawer .tab{flex:1;text-align:center}
 .label-prev{border:1.5px dashed var(--ink);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:.92rem}
 .label-prev b{font-size:1.05rem}
@@ -290,7 +291,7 @@ textarea{min-height:110px;resize:vertical}
 #toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:600;display:none;max-width:calc(100% - 32px)}
 #toast.on{display:block}
 .note-ex{font-size:.85rem;color:var(--muted);margin:0}
-@media (max-width:560px){.pad{grid-template-columns:repeat(3,64px)} .fields.three{grid-template-columns:1fr}}
+@media (max-width:560px){.pad{grid-template-columns:repeat(3,64px)} }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ---------- téléphone (≤600px) : mêmes fonctions, affichage compact ---------- */
 @media (max-width:600px){
@@ -299,7 +300,7 @@ textarea{min-height:110px;resize:vertical}
  header.bar{gap:8px;padding:10px 14px;margin-inline:-14px}
  header.bar .brand{font-size:1.02rem;flex:1 1 0;min-width:140px}
  header.bar .spacer{display:none}
- .subnav{overflow-x:auto;flex-wrap:nowrap;max-width:100%}.subnav a{flex:none}
+ 
  .pseg{max-width:100%;overflow-x:auto}
  .gnav{display:flex!important;overflow-x:auto;gap:6px}.gnav button{flex:none;min-height:44px;padding:0 14px}
  header.bar .brand small{font-size:.7rem}
@@ -321,7 +322,7 @@ textarea{min-height:110px;resize:vertical}
  #modal.on{align-items:flex-end}
  #modal.full.on{align-items:stretch}
  .sfoot{flex-wrap:wrap;gap:8px;padding:10px 12px}.sfoot .hint{flex:1 1 100%}.sfoot .btn{flex:1 1 auto}
- .fields,.fields.two,.fields.three,.g3{grid-template-columns:1fr}
+ .fields,.g3{grid-template-columns:1fr}
  .tfoot{flex-wrap:wrap;gap:6px}.tfoot .hint{flex:1 1 100%;font-size:.8rem}.tfoot .btn.pill{flex:1 1 auto;min-width:0;font-size:.85rem;padding:0 10px}
  .tside .stabs{overflow-x:auto;-webkit-overflow-scrolling:touch}.tside .stabs button{flex:none;padding:0 12px;font-size:.88rem}
  .tmain{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.tcam,.tside,.tview{min-width:0;max-width:100%}.tside{overflow:hidden}.tside .stabs{max-width:100%;flex:none;min-height:46px}.tside .sbody{min-height:0;flex:1 1 0}.tpage{min-height:0}
@@ -595,7 +596,7 @@ var IC={
  cool:'<path d="M12 4v13M6 12l6 6 6-6"/><path d="M5 21h14"/>',
  truck:'<path d="M2 6h11v10H2zM13 9h5l3 3v4h-8"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'
 };
-var HI={
+var HI={scan:'<rect x="8" y="12" width="48" height="40" rx="6" fill="#ffffff" stroke="#c9d2dc" stroke-width="2"/><g fill="#1f3d36"><rect x="14" y="19" width="4" height="26"/><rect x="20" y="19" width="2" height="26"/><rect x="24" y="19" width="6" height="26"/><rect x="32" y="19" width="2" height="26"/><rect x="36" y="19" width="4" height="26"/><rect x="42" y="19" width="2" height="26"/><rect x="46" y="19" width="4" height="26"/></g><path d="M3 20V9a4 4 0 014-4h11M46 5h11a4 4 0 014 4v11M61 44v11a4 4 0 01-4 4H46M18 59H7a4 4 0 01-4-4V44" fill="none" stroke="#2f7de1" stroke-width="5" stroke-linecap="round"/><rect x="4" y="30" width="56" height="4" rx="2" fill="#e5484d"/>',
  rapp:'<rect x="14" y="8" width="36" height="48" rx="4" fill="#ffffff" stroke="#c9d2dc" stroke-width="2"/><rect x="14" y="8" width="36" height="12" rx="4" fill="#7cbf2a"/><rect x="14" y="14" width="36" height="6" fill="#7cbf2a"/><g fill="#c9d2dc"><rect x="20" y="26" width="24" height="3" rx="1.5"/><rect x="20" y="33" width="24" height="3" rx="1.5"/></g><path d="M20 49l6-7 5 4 7-9" fill="none" stroke="#4a8a1c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
  mag:'<rect x=\"10\" y=\"28\" width=\"44\" height=\"26\" rx=\"2\" fill=\"#ffffff\" stroke=\"#c9d2dc\" stroke-width=\"2\"/><path d=\"M11.0 10L18.0 10L14.7 25L6.0 25z\" fill=\"#7cbf2a\"/><path d=\"M18.0 10L25.0 10L23.3 25L14.7 25z\" fill=\"#e9f3da\"/><path d=\"M25.0 10L32.0 10L32.0 25L23.3 25z\" fill=\"#7cbf2a\"/><path d=\"M32.0 10L39.0 10L40.7 25L32.0 25z\" fill=\"#e9f3da\"/><path d=\"M39.0 10L46.0 10L49.3 25L40.7 25z\" fill=\"#7cbf2a\"/><path d=\"M46.0 10L53.0 10L58.0 25L49.3 25z\" fill=\"#e9f3da\"/><path d=\"M6.0 25a4.33 4.55 0 0 0 8.67 0z\" fill=\"#7cbf2a\"/><path d=\"M14.7 25a4.33 4.55 0 0 0 8.67 0z\" fill=\"#e9f3da\"/><path d=\"M23.3 25a4.33 4.55 0 0 0 8.67 0z\" fill=\"#7cbf2a\"/><path d=\"M32.0 25a4.33 4.55 0 0 0 8.67 0z\" fill=\"#e9f3da\"/><path d=\"M40.7 25a4.33 4.55 0 0 0 8.67 0z\" fill=\"#7cbf2a\"/><path d=\"M49.3 25a4.33 4.55 0 0 0 8.67 0z\" fill=\"#e9f3da\"/><rect x=\"16\" y=\"35\" width=\"13\" height=\"19\" rx=\"1.5\" fill=\"#bfe58a\" stroke=\"#4a8a1c\" stroke-width=\"1.5\"/><circle cx=\"26\" cy=\"45\" r=\"1.2\" fill=\"#4a8a1c\"/><rect x=\"34\" y=\"35\" width=\"14\" height=\"11\" rx=\"1.5\" fill=\"#eef2f7\" stroke=\"#a7b4c6\" stroke-width=\"1.5\"/><path d=\"M34 40.5h14M41 35v11\" stroke=\"#a7b4c6\" stroke-width=\"1.2\"/><rect x=\"6\" y=\"54\" width=\"52\" height=\"3\" rx=\"1.5\" fill=\"#46505c\"/>',
  timer:'<circle cx="32" cy="36" r="20" fill="#7cbf2a"/><circle cx="32" cy="36" r="15" fill="#ffffff"/><rect x="28" y="8" width="8" height="5" rx="2" fill="#46505c"/><rect x="30" y="12" width="4" height="5" fill="#46505c"/><path d="M32 36V25M32 36l8 5" stroke="#4a8a1c" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="36" r="2.5" fill="#4a8a1c"/>',
@@ -617,7 +618,8 @@ var HI={
  recs:'<path d="M8 12h22a4 4 0 0 1 2 .6A4 4 0 0 1 34 12h22v40H34a4 4 0 0 0-2 .6 4 4 0 0 0-2-.6H8z" fill="#fbf5e6" stroke="#c28f5a" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 13v40" stroke="#c28f5a" stroke-width="2.5"/><g stroke="#c9d2dc" stroke-width="2.4" stroke-linecap="round"><path d="M13 22h14M13 30h14M13 38h10M38 22h14M38 30h14"/></g><circle cx="45" cy="42" r="6" fill="#7cbf2a"/>'
 };
 HI.reception=HI.recv;
-var HIB={"rapp":[14,8,36,48],"mag":[6,10,52,47],"timer":[12,8,40,48],"plan":[10,8,49,49],"clean":[14,6.1,44,52.9],"temp":[5,6,56,53],"recv":[12,8,40,51],"trace":[6,7,54,45],"etiq":[8,14,55,38],"dlc":[12,6,40,52],"gaz":[14,4,44,52],"congel":[10,6,44,53],"refroid":[12,4,40,50],"livraison":[4,5,55,49],"hist":[10,8,48,48],"alertes":[6,8,52,46],"fab":[5,10,54,44],"ings":[10,14,44,40],"atelier":[4,10,56,44],"recs":[8,12,48,41],"reception":[12,8,40,51]};
+var HIB={"scan":[3,5,58,54],"rapp":[14,8,36,48],"mag":[6,10,52,47],"timer":[12,8,40,48],"plan":[10,8,49,49],"clean":[14,6.1,44,52.9],"temp":[5,6,56,53],"recv":[12,8,40,51],"trace":[6,7,54,45],"etiq":[8,14,55,38],"dlc":[12,6,40,52],"gaz":[14,4,44,52],"congel":[10,6,44,53],"refroid":[12,4,40,50],"livraison":[4,5,55,49],"hist":[10,8,48,48],"alertes":[6,8,52,46],"fab":[5,10,54,44],"ings":[10,14,44,40],"atelier":[4,10,56,44],"recs":[8,12,48,41],"reception":[12,8,40,51]};
+HI.scanner=HI.scan;HIB.scanner=HIB.scan;if(HI.rapp){HI.rapports=HI.rapp;HIB.rapports=HIB.rapp}
 function hic(n){var b=HIB[HI[n]?n:'hist']||[0,0,64,64],sc=Math.min(1.25,50/Math.max(b[2],b[3])),cx=b[0]+b[2]/2,cy=b[1]+b[3]/2;return '<svg class="hi" viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 32) scale('+sc.toFixed(3)+') translate('+(-cx)+' '+(-cy)+')">'+(HI[n]||HI.hist)+'</g></svg>'}
 function ic(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>'}
 
@@ -730,7 +732,7 @@ function syncDialog(msg){
   q('syAll').onclick=async function(){this.disabled=true;this.textContent='Envoi…';try{var n=await QVSYNC.sendAll();syncDialog(n+' document(s) envoyé(s).')}catch(e){syncDialog('Échec : '+e.message)}};
   q('syOff').onclick=function(){QVSYNC.disconnect();syncDialog('Cet appareil n’est plus synchronisé.');render()}}
  else q('syGo').onclick=async function(){var u=q('syU').value.trim(),t=q('syT').value.trim();if(!u||!t){syncDialog('Renseignez l’adresse et le code.');return}this.disabled=true;this.textContent='Connexion…';try{await QVSYNC.connect(u,t);syncDialog('Connecté.');render()}catch(e){syncDialog('Échec : '+(e.message||'serveur injoignable'))}}}
-function simGenerate_marker(){}
+
 async function simGenerate(){
  if(!DB){toast('Base partagée indisponible.');return 0}
  var DAY=86400000,now=Date.now(),who='Test',ids={dlc:[],releves:[],productions:[],recettes:[],ingredients:[]},jobs=[],seq=0;
@@ -772,7 +774,7 @@ async function simGenerate(){
   var r0=rel('reception',g[0],d,[{lot:lot,dlc:dl}],{itemCat:g[1],prod:g[0],photos:[svgTag(g[0],lot,dl,g[3])],supplier:g[3]});
   add('dlc',{module:'reception',name:g[0],cat:g[1],fab:dKey(d),dlc:dl,lot:lot,qty:1,who:who,closed:false,recordId:r0,ts:d.getTime()})})});
  /* fabrications : aujourd'hui (sans traçabilité, à faire) + 2 jours précédents */
- var RID=R.map(function(r){return 'sim-'});
+ 
  [[2,[0,1]],[1,[2,3]],[0,[0,1,3,5,6,7]]].forEach(function(pd){var d=stamp(pd[0],7,30),items=pd[1].map(function(ri,j){var r=R[ri],rid=ids.recettes[ri];return {recId:rid,name:r[0],cat:'plats cuisines',qty:4+j,comment:'',ingr:pd[0]>0?r[2].map(function(l){var g=GS[l[0]];return {name:l[0],variant:GI[l[0]].variant,lot:(lot2[l[0]]||{}).lot||'',supplier:g[3],prevu:l[1]}}):[],mods:[],controls:[],emb:[]}});
   add('productions',{ts:d.getTime(),date:dKey(d),time:pad(d.getHours())+':'+pad(d.getMinutes()),op:who,who:who,items:items})});
  var res=[];for(var i=0;i<jobs.length;i+=10){res=res.concat(await Promise.all(jobs.slice(i,i+10).map(function(f){return f()})))}
@@ -791,7 +793,7 @@ function header(){
  if(!S.profile)return (!DB?'<div class="banner">Données partagées indisponibles. Ouvrez ce lien depuis l’application Claude, avec le compte de l’entreprise.</div>':'')+(DBERR?'<div class="banner">Erreur de lecture de la base ('+esc(DBERR)+'). Rechargez la page.</div>':'');
  var back=S.screen!=='home'&&S.profile?'<button class="btn" data-a="home" aria-label="Retour à l’accueil">← Accueil</button>':'';
  var who=S.profile?'<button class="btn ghost who" data-a="switch"><span class="dot">'+esc(S.profile[0])+'</span>'+esc(S.profile)+'</button>':'';
- return '<header class="bar">'+back+'<div class="brand">Qualité Vanbaelinghem<small>Autocontrôles · PMS · v10.41-r</small></div><div class="spacer"></div><div class="clock"><span id="cdate"></span><b class="num" id="ctime"></b></div>'+fsBtn()+'<button class="btn ghost" data-a="go" data-v="assist" aria-label="Assistance" title="Assistance"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-1.5 2-4 2"/></svg></button><button class="btn ghost theme" data-a="theme" aria-label="Changer le thème (clair / sombre)" title="Clair / sombre">'+themeIcon()+'</button>'+who+'</header>'+
+ return '<header class="bar">'+back+'<div class="brand">Qualité Vanbaelinghem<small>Autocontrôles · PMS · v10.41-w</small></div><div class="spacer"></div><div class="clock"><span id="cdate"></span><b class="num" id="ctime"></b></div>'+fsBtn()+'<button class="btn ghost" data-a="go" data-v="assist" aria-label="Assistance" title="Assistance"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-1.5 2-4 2"/></svg></button><button class="btn ghost theme" data-a="theme" aria-label="Changer le thème (clair / sombre)" title="Clair / sombre">'+themeIcon()+'</button>'+who+'</header>'+
   (!DB?'<div class="banner">Données partagées indisponibles. Ouvrez ce lien depuis l’application Claude, avec le compte de l’entreprise.</div>':'')+
   (DBERR?'<div class="banner">Erreur de lecture de la base ('+esc(DBERR)+'). Rechargez la page.</div>':'');
 }
@@ -819,7 +821,7 @@ function vWho(){
  var names=D.profils.length?D.profils.slice().sort(byName).map(function(p){return p.name}):['Boucherie','Traiteur','Julien','Nettoyage'];
  var st=whoStats(),R=124,C=2*Math.PI*R,off=C*(1-st.pct/100);
  var d=new Date(),dl=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});dl=dl.charAt(0).toUpperCase()+dl.slice(1);
- return '<div class="whoscreen"><aside class="whopanel">'+fsBtn()+'<button class="btn ghost theme" data-a="theme" aria-label="Changer le thème (clair / sombre)" title="Clair / sombre">'+themeIcon()+'</button>'+'<div class="whologo">Qualité<br>Vanbaelinghem</div><div style="font-size:.8rem;opacity:.75;margin-top:-6px">v10.41-r</div><div class="whodate" id="pdate">'+esc(dl)+'</div><div class="whotime num" id="ptime">'+pad(d.getHours())+':'+pad(d.getMinutes())+'</div>'+
+ return '<div class="whoscreen"><aside class="whopanel">'+fsBtn()+'<button class="btn ghost theme" data-a="theme" aria-label="Changer le thème (clair / sombre)" title="Clair / sombre">'+themeIcon()+'</button>'+'<div class="whologo">Qualité<br>Vanbaelinghem</div><div style="font-size:.8rem;opacity:.75;margin-top:-6px">v10.41-w</div><div class="whodate" id="pdate">'+esc(dl)+'</div><div class="whotime num" id="ptime">'+pad(d.getHours())+':'+pad(d.getMinutes())+'</div>'+
  '<div class="ring"><svg viewBox="0 0 280 280" aria-hidden="true"><circle cx="140" cy="140" r="'+R+'" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="14"/><circle cx="140" cy="140" r="'+R+'" fill="none" stroke="#7fd69a" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 140 140)"/></svg><div class="ringin"><b class="num">'+st.pct+'%</b><span>du planning du<br>jour réalisé</span></div></div>'+
  '<div class="wholate">'+ic('plan')+'<span>'+(st.late?'Vous avez '+st.late+' tâche'+(st.late>1?'s':'')+' en retard':'Aucune tâche en retard')+'</span></div>'+
  '<div class="whobtns"><button class="wb" data-a="wnet"><span class="wc">'+ic('wifi')+(DB?'<i class="wd"></i>':'')+'</span>'+(DB?(window.QVSYNC?QVSYNC.label():'Connecté'):'Hors ligne')+'</button><button class="wb" data-a="wsupp"><span class="wc">'+ic('help')+'</span>Assistance</button><button class="wb" data-a="wopt"><span class="wc">'+ic('gear')+'</span>Options</button></div></aside>'+
@@ -827,8 +829,8 @@ function vWho(){
  names.map(function(p,i){var c=AVC[i%AVC.length];return '<button class="whocard" data-a="pick" data-v="'+esc(p)+'"><span class="wav" style="background:'+c[0]+';color:'+c[1]+'">'+esc(p[0].toUpperCase())+'</span><b>'+esc(p)+'</b><span class="wgo">'+ic('chev')+'</span></button>'}).join('')+
  '<button class="whocard" data-a="addProfile" style="border:2px dashed var(--line);box-shadow:none"><span class="wav" style="background:var(--surface-2);color:var(--muted)">+</span><b>Ajouter un nom</b></button></div><div class="whover"><span class="pill ghost">Version '+APPV+'</span></div></section></div>'}
 
-function dlcAlerts(){var n=0,over=0;D.dlc.forEach(function(x){if(!x.dlc)return;var d=dDiff(x.dlc);if(d<0)over++;if(d<=3)n++});return {n:n,over:over}}
-var HOME_DEF=['plan','temp','clean','reception','fab','trace','etiq','refroid','dlc','mag','livraison','gaz','congel','ings','recs','atelier','timer','rapports'];
+
+var HOME_DEF=['plan','temp','clean','reception','fab','trace','etiq','refroid','dlc','mag','livraison','gaz','congel','ings','recs','atelier','timer','rapports','scanner'];
 function homeOrder(){var sv=[];try{sv=JSON.parse(localStorage.getItem('qv-home-order')||'[]')}catch(e){}if(!Array.isArray(sv))sv=[];var o=sv.filter(function(x){return HOME_DEF.indexOf(x)>=0});HOME_DEF.forEach(function(x){if(o.indexOf(x)<0)o.push(x)});return o}
 function homeFit(){var g=document.getElementById('hgrid');if(!g||S.screen!=='home'||window.__hold)return;
  var n=g.children.length,gap=10,dk=document.querySelector('.dock'),dh=dk?dk.offsetHeight:0,top=g.getBoundingClientRect().top+window.scrollY,av=window.innerHeight-top-dh-26,W=g.clientWidth,best=null;
@@ -863,11 +865,38 @@ function vAssist(){
    '<div class="asact"><button class="btn primary" data-a="prSel">🔍 Chercher / régler une imprimante</button><button class="btn" data-a="asTest" '+(cu?'':'disabled')+'>Imprimer une étiquette test</button></div>'+
    (S.asMsg?'<div class="banner" style="margin-top:14px">'+esc(S.asMsg)+'</div>':'')+'</div>'}
  return '<div class="aspage"><div class="title-row"><h1>Assistance</h1></div>'+tabs+body+'</div>'}
+function lotKey(x){return String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
+function platFiche(code){var k=lotKey(code),out=[];if(k.length<2)return out;
+ D.releves.forEach(function(r){if(!(r.lots||[]).length||r.module==='reception')return;(r.lots||[]).forEach(function(l){var lk=lotKey(l.lot);if(lk&&(lk===k||(k.length>=6&&lk.indexOf(k)>-1)))out.push({r:r,l:l})})});return out}
+function recepOf(lot){var k=lotKey(lot),o=null;D.releves.forEach(function(r){if(r.module!=='reception')return;(r.lots||[]).forEach(function(l){if(lotKey(l.lot)===k&&(!o||(r.ts||0)>(o.r.ts||0)))o={r:r,l:l}})});return o}
+function vScanner(){var q=(S.sq||'').trim(),fd=function(d){return d?frd(d,{day:'2-digit',month:'2-digit',year:'numeric'}):'—'};
+ var top='<div class="title-row"><h1>Scanner</h1></div>';
+ var bar='<div class="scbar"><button class="btn primary scbtn" data-a="scanx">📷 Scanner un code</button><span class="scor">ou</span><input type="text" id="sqin" placeholder="Saisir le numéro de lot" value="'+esc(q)+'" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" data-a="sqgo">Chercher</button>'+(q?'<button class="btn ghost" data-a="sqclr">Effacer</button>':'')+'</div>';
+ if(q.length<2)return '<div class="scpage">'+top+bar+'<div class="empty">Scannez le code-barres de l’étiquette d’un plat : vous verrez sa fabrication, ses ingrédients, leurs lots et leur réception.</div></div>';
+ var hits=platFiche(q),h='';
+ hits.sort(function(a,b){return (b.r.ts||0)-(a.r.ts||0)});
+ hits.slice(0,3).forEach(function(x){var r=x.r,p=r.prodId?D.productions.filter(function(z){return z.id===r.prodId})[0]:latestProd(r.label),it=p&&(p.items||[]).filter(function(i){return String(i.name).toLowerCase().trim()===String(r.label).toLowerCase().trim()})[0];
+  h+='<div class="scard"><div class="schead"><div><div class="scname">'+esc(r.label)+'</div><div class="meta">'+esc(MODS[r.module]||r.module)+' · étiqueté le '+fd(r.date)+' à '+esc(r.time||'')+' par '+esc(r.who||'—')+(r.qty>1?' · '+r.qty+' exemplaires':'')+'</div></div><div class="scpill">DLC '+fd(x.l.dlc)+'</div></div><div class="scrow"><b>Lot</b><span class="num">'+esc(x.l.lot)+'</span></div>';
+  if(r.lotBete)h+='<div class="scrow"><b>Lot de la bête</b><span class="num">'+esc(r.lotBete)+'</span></div>';
+  if(p){h+='<h3 class="scsub">Fabrication</h3><div class="scrow"><b>Fabriqué le</b><span>'+fd(p.date)+(p.time?' à '+esc(p.time):'')+' · '+esc(p.op||p.who||'—')+'</span></div>'+(it?'<div class="scrow"><b>Quantité</b><span>'+esc(String(it.qty).replace('.',','))+'</span></div>':'');
+   if(it&&it.comment)h+='<div class="scrow"><b>Commentaire</b><span>'+esc(it.comment)+'</span></div>';
+   if(it&&(it.ingr||[]).length){h+='<h3 class="scsub">Ingrédients ('+it.ingr.length+')</h3>'+it.ingr.map(function(g){var rc=g.lot?recepOf(g.lot):null;return '<div class="scing"><div class="schead"><b>'+esc(g.name)+(g.variant&&g.variant!==g.name?' <span class="meta">'+esc(g.variant)+'</span>':'')+'</b><span class="num">'+(g.lot?'Lot '+esc(g.lot):'<i style="color:#b3261e">lot non renseigné</i>')+'</span></div>'+
+     '<div class="meta">'+(g.supplier?'Fournisseur : '+esc(g.supplier)+' · ':'')+'Prévu '+esc(String(g.prevu).replace('.',','))+(g.reel!=null?' · réel '+esc(String(g.reel).replace('.',',')):'')+'</div>'+
+     (rc?'<div class="screc">Réception : '+fd(rc.r.date)+' à '+esc(rc.r.time||'')+' · '+esc(rc.r.supplier||'')+(rc.r.value!=null?' · '+esc(comma(rc.r.value))+' °C':'')+(rc.l.dlc?' · DLC '+fd(rc.l.dlc):'')+' · '+esc(rc.r.who||'')+'</div>':(g.lot?'<div class="meta">Réception de ce lot non trouvée.</div>':''))+
+     ((g.photos||[]).length?'<div class="photos" style="margin-top:6px">'+g.photos.map(function(ph){return '<figure><img alt="Étiquette ingrédient" src="'+ph+'"></figure>'}).join('')+'</div>':'')+'</div>'}).join('')}
+   else h+='<div class="meta" style="margin-top:8px">Aucun ingrédient enregistré pour cette fabrication.</div>'}
+  else h+='<div class="meta" style="margin-top:10px">Aucune fiche de fabrication liée à cette étiquette (plat non fabriqué via « Fabrication du jour », ou étiquette imprimée avant la liaison).</div>';
+  h+='</div>'});
+ if(!hits.length){var rows=lotRows(q);
+  if(rows.length)h='<div class="scard"><div class="scname">Ce lot est utilisé ailleurs</div><p class="meta">Aucune étiquette de plat avec ce numéro, mais voici où il apparaît :</p><div class="tw"><table><thead><tr><th>Date</th><th>Origine</th><th>Produit</th><th>N° lot</th><th>DLC</th></tr></thead><tbody>'+rows.map(function(x){return '<tr><td class="num">'+fd(x.date)+'</td><td>'+esc(x.src)+'</td><td><b>'+esc(x.prod)+'</b>'+(x.detail?'<br><span class="meta">'+esc(x.detail)+'</span>':'')+'</td><td class="num">'+esc(x.lot)+'</td><td class="num">'+(x.dlc?fd(x.dlc):'')+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+  else h='<div class="empty">Aucun résultat pour « '+esc(q)+' ».</div>'}
+ return '<div class="scpage">'+top+bar+h+'</div>'}
 function vHome(){
  var c=counts(),ed=!!S.homeEdit;
  function tile(a,ico,t,sub,b,cls){return '<button class="tile htile" data-hid="'+a+'" data-a="go" data-v="'+a+'">'+(b?'<span class="badge '+(cls||'')+'">'+b+'</span>':'')+'<span class="hpanel">'+hic(a)+'</span><div><h3>'+t+'</h3></div></button>'}
  var T={
   rapports:tile('rapports','rapp','Rapports','Éditer et imprimer',0),
+  scanner:tile('scanner','scan','Scanner','Plat : lots et ingrédients',0),
   fab:tile('fab','plan','Fabrication du jour','Saisir les productions',0),
   ings:tile('ings','recv','Ingrédients','Lots et fournisseurs',0),
   atelier:tile('atelier','plan','Atelier','Modules, contrôles et emballages',0),
@@ -889,11 +918,7 @@ function vHome(){
 '</div>'+(ed?'<div class="dock"><span class="meta" style="flex:1;min-width:180px">Maintenez une icône puis glissez-la où vous voulez.</span><button class="btn" data-a="homereset">Réinitialiser</button><button class="btn primary" data-a="homeok" style="min-width:120px">OK</button></div>':'<div class="dock"><button class="btn hbar" data-a="go" data-v="hist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg> Historique</button></div>')}
 
 /* température frigo */
-function eqCard(eq){
- var st=tempStatusToday(eq),l=lastOf(eq.id);
- var meta=l?'<span class="meta">Dernier : '+frd(l.date,{day:'numeric',month:'short'})+(l.value!=null?' · <b class="num">'+comma(l.value)+' °C</b>':'')+'</span>':'<span class="meta">Aucun relevé</span>';
- var pill=st==='ok'?'<span class="pill ok">Fait aujourd’hui</span>':'<span class="pill '+st+'">'+(st==='retard'?'En retard':'À relever')+'</span>';
- return '<button class="card '+st+'" data-a="eq" data-v="'+esc(eq.id)+'"><span class="strip"></span><span class="in"><b>'+esc(eq.name)+(S.edit?' · modifier':'')+'</b>'+meta+pill+'</span></button>'}
+
 function eqTile(eq){var dn=tempStatusToday(eq)==='ok',img='<svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 3l18 18M7 17l4-5 2 2.5M14 9.5h.01"/></svg>',
  snow='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>';
  return '<button class="tile item rfq'+(dn?' sel':'')+'" data-a="eq" data-v="'+esc(eq.id)+'">'+(dn?rfBand(true):'')+'<h3>'+esc(eq.name)+(S.edit?' · modifier':'')+'</h3><span class="rfimg">'+img+'</span>'+(eq.kind==='cong'?'<span class="rfsn">'+snow+'</span>':'')+'</button>'}
@@ -906,8 +931,7 @@ function vTemp(){
  '<div class="dock"><button class="btn" data-a="addEq">+ Ajouter</button><button class="btn '+(S.edit?'primary':'')+'" data-a="edit">'+(S.edit?'Terminer':'Éditer')+'</button></div>'}
 
 /* nettoyages */
-function taskCard(t){var s=cleanStatus(t),l=lastOf(t.id);
- return '<button class="card '+s+'" data-a="task" data-v="'+t.id+'"><span class="strip"></span><span class="in"><b>'+esc(t.name)+'</b><span class="meta">'+freqLabel(t.freq)+' · '+(l?'Fait le '+frd(l.date,{day:'numeric',month:'short'}):'Jamais enregistré')+'</span><span class="pill '+(s==='ok'?'ok':s)+'">'+(s==='ok'?'À jour':LAB[s])+'</span></span></button>'}
+
 function vClean(){
  var zs=S.cleanZone==='all'?ZONES:ZONES.filter(function(z){return z.id===S.cleanZone});
  function ct(t){var l=lastOf(t.id),dn=!!(l&&l.date===today());return '<button class="tile item rftile'+(dn?' sel':'')+'" data-a="task" data-v="'+t.id+'">'+(dn?rfBand(true):'')+'<h3>'+esc(t.name)+'</h3></button>'}
@@ -973,12 +997,7 @@ function rfList(){var t=today(),m={};
  D.productions.forEach(function(p){if(p.date!==t)return;(p.items||[]).forEach(function(it){if(!it.name)return;var k=favNrm(it.name),e=m[k]||(m[k]={key:k,name:it.name,prod:0,trace:0});if(!e.prod||(p.ts||0)<e.prod)e.prod=p.ts||0})});
  D.releves.forEach(function(r){if(r.module!=='trace'||r.date!==t)return;((r.dishes&&r.dishes.length)?r.dishes:(r.dish?[r.dish]:[])).forEach(function(d){var e=m[favNrm(d)];if(e&&(!e.trace||(r.ts||0)<e.trace))e.trace=r.ts||0})});
  return Object.keys(m).map(function(k){var e=m[k];e.start=e.trace||e.prod||0;e.id='rf-'+t+'-'+sid(e.name);e.rec=D.releves.filter(function(r){return r.id===e.id||(r.module==='refroid'&&r.date===t&&favNrm(r.label)===k)})[0]||null;return e}).sort(function(a,b){return a.start-b.start})}
-function rfPanel(){var l=rfList(),now=Date.now();
- if(!l.length)return '<div class="section-t">Productions du jour</div><div class="empty" style="margin-bottom:12px">'+(LOADED.productions?'Aucune production enregistrée aujourd’hui (Fabrication du jour).':'Chargement…')+'</div>';
- return '<div class="section-t">Productions du jour ('+l.filter(function(e){return e.rec}).length+' / '+l.length+' faits)</div><div style="margin-bottom:14px;max-width:900px">'+l.map(function(e){var s0=new Date(e.start),a0=e.start+RF_MIN*60000,b0=e.start+RF_MAX*60000,ready=now>=a0,txt;
-  if(e.rec)txt='<span class="num" style="color:var(--ok,#2e7d32)">✓ Fait · sortie '+esc(e.rec.time||'')+(e.rec.mesures&&e.rec.mesures.dur?' · '+e.rec.mesures.dur+' min':'')+'</span>';
-  else txt=ready?'<span class="num" style="color:#c25e00"><b>'+(now>=b0?'À valider':'Prêt à valider')+'</b></span>':'<span class="meta">Disponible à '+hhmm(new Date(a0))+'</span>';
-  return '<button class="sess" data-a="rfdone" data-v="'+esc(e.key)+'" style="width:100%;text-align:left;'+(!e.rec&&!ready?'opacity:.6':'')+'"><span style="font-size:2rem;line-height:1;margin-right:14px">'+(e.rec?'☑':'☐')+'</span><span style="flex:1"><b>'+esc(e.name)+'</b><br><span class="meta">'+(e.trace?'Traçabilité':'Production')+' à '+hhmm(s0)+' · refroidissement entre '+hhmm(new Date(a0))+' et '+hhmm(new Date(b0))+'</span></span>'+txt+'</button>'}).join('')+'</div>'}
+
 /* rapport du jour : traçabilité et refroidissements, à imprimer */
 function rfReport(){var t=today(),need={};
  rfList().forEach(function(e){need[favNrm(e.name)]=1});
@@ -1115,11 +1134,14 @@ setInterval(function(){
 
 /* fabrication du jour */
 function f3(n){return (Math.round((+n||0)*1000)/1000).toFixed(3)}
+function recLotFor(name){var k=favNrm(name),best=null;if(!k)return null;
+ D.releves.forEach(function(r){if(r.module!=='reception'||!(r.lots||[]).length||!r.prod)return;var pk=favNrm(r.prod);if(pk.indexOf(k)<0&&k.indexOf(pk)<0)return;if(!best||(r.ts||0)>(best.ts||0))best=r});
+ return best?{lot:best.lots[best.lots.length-1].lot,dlc:best.lots[best.lots.length-1].dlc,sup:best.supplier||''}:null}
 function fabIng(r){
  var arr=(r.ingr||[]).map(function(l,i){var g=D.ingredients.filter(function(x){return x.id===l.ing})[0]||{name:l.ing,variants:[]},v=(g.variants||[]).filter(function(y){return y.name===l.variant})[0]||(g.variants||[]).filter(function(y){return y.name===g.active})[0]||(g.variants||[])[0]||{};
-  var t=(S.fab.tr[r.id+'|r'+i]||{});return {k:'r'+i,name:g.name,vn:v.name||'',lot:t.lot!=null?t.lot:(v.lot||''),sup:v.supplier||'',per:+l.qty||0,ph:t.photos||[]}});
+  var t=(S.fab.tr[r.id+'|r'+i]||{});return {k:'r'+i,name:g.name,vn:v.name||'',lot:t.lot!=null?t.lot:(v.lot||(recLotFor(g.name)||{}).lot||''),sup:v.supplier||(recLotFor(g.name)||{}).sup||'',per:+l.qty||0,ph:t.photos||[]}});
  (S.fab.extra[r.id]||[]).forEach(function(e,i){var g=D.ingredients.filter(function(x){return x.id===e.ing})[0]||{name:e.ing,variants:[]},v=(g.variants||[]).filter(function(y){return y.name===e.variant})[0]||{};
-  var t=(S.fab.tr[r.id+'|e'+i]||{});arr.push({k:'e'+i,name:g.name,vn:v.name||'',lot:t.lot!=null?t.lot:(v.lot||''),sup:v.supplier||'',per:0,added:true,ph:t.photos||[]})});
+  var t=(S.fab.tr[r.id+'|e'+i]||{});arr.push({k:'e'+i,name:g.name,vn:v.name||'',lot:t.lot!=null?t.lot:(v.lot||(recLotFor(g.name)||{}).lot||''),sup:v.supplier||(recLotFor(g.name)||{}).sup||'',per:0,added:true,ph:t.photos||[]})});
  return arr}
 function vFab(){
  var f=S.fab;if(!f.date)f.date=today();
@@ -1294,7 +1316,7 @@ var MODELES=[
 function atCfg(){var c=(D.atelier||[]).filter(function(x){return x.id==='config'})[0];return c||{modules:{},profile:''}}
 function modOn(id){return id==='trace'||!!(atCfg().modules||{})[id]}
 function modsActive(){return MODDEFS.filter(function(m){return m.id!=='trace'&&modOn(m.id)})}
-function gNav2(act){return gNav(act)}
+
 function vAtelier(){var c=atCfg(),n=MODDEFS.filter(function(m){return modOn(m.id)}).length,p=c.profile;
  return '<div class="title-row"><h1>Atelier</h1></div>'+gNav('atelier')+'<div style="max-width:900px"><div class="label-prev"><b>Configuration atelier</b><div class="meta">Adaptez Traça à votre façon de produire.</div><div class="grid" style="margin-top:10px"><div class="tile" style="cursor:default;display:block;text-align:center"><b style="font-size:1.4rem">'+n+'/'+MODDEFS.length+'</b><div class="meta">modules</div></div><div class="tile" style="cursor:default;display:block;text-align:center"><b style="font-size:1.4rem">'+D.controles.length+'</b><div class="meta">contrôles</div></div><div class="tile" style="cursor:default;display:block;text-align:center"><b style="font-size:1.4rem">'+D.emballages.length+'</b><div class="meta">emballages</div></div></div></div>'+
  '<div class="label-prev" style="margin-top:12px"><b>Profil d’atelier actif</b><div style="font-size:1.15rem;font-weight:700;margin:6px 0">'+(p?esc(p):'Aucun profil configuré')+'</div><div class="meta">'+(p?'Modules activés par ce profil.':'Créez un profil pour activer rapidement les bons modules.')+'</div><div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" data-a="atchg">⇄ Changer</button><button class="btn" data-a="go" data-v="mods" '+(p?'':'disabled')+'>✎ Modifier</button><button class="btn" data-a="atmod">✦ Modèle métier</button></div></div>'+
@@ -1352,11 +1374,20 @@ function lotRows(q){q=q.toLowerCase().trim();var out=[],seen={};if(q.length<2)re
  D.dlc.forEach(function(x){if(m(x.lot)&&!(x.recordId&&seen[x.recordId]))out.push({src:MODS[x.module]||x.module,date:x.fab||'',prod:x.name,detail:x.cat||'',lot:x.lot,dlc:x.dlc||'',who:x.who||''})});
  D.productions.forEach(function(p){(p.items||[]).forEach(function(it){(it.ingr||[]).forEach(function(g){if(m(g.lot))out.push({src:'Fabrication du jour',date:p.date,prod:it.name,detail:'Ingrédient : '+g.name+(g.supplier?' · '+g.supplier:''),lot:g.lot,dlc:'',who:p.op||''})});
   Object.keys(it.mods||{}).forEach(function(k){var o=it.mods[k];Object.keys(o).forEach(function(f){if(/^Lot/.test(f)&&m(o[f]))out.push({src:'Fabrication du jour',date:p.date,prod:it.name,detail:k+' · '+f,lot:o[f],dlc:'',who:p.op||''})})})})});
+ /* chaîne complète : étiquette du plat ⇄ fabrication ⇄ ingrédients ⇄ réception */
+ var ex=[];
+ D.releves.forEach(function(r){if(!r.prodId)return;var hit=(r.lots||[]).filter(function(l){return m(l.lot)})[0];if(!hit)return;var p=D.productions.filter(function(z){return z.id===r.prodId})[0];if(!p)return;
+  (p.items||[]).forEach(function(it){if(String(it.name).toLowerCase().trim()!==String(r.label).toLowerCase().trim())return;
+   (it.ingr||[]).forEach(function(g){if(!g.lot)return;ex.push({src:'Ingrédient utilisé',date:p.date,prod:g.name,detail:'Dans « '+it.name+' » (étiquette lot '+hit.lot+')'+(g.supplier?' · '+g.supplier:''),lot:g.lot,dlc:'',who:p.op||''});
+    D.releves.forEach(function(rr){if(rr.module!=='reception')return;var ll=(rr.lots||[]).filter(function(l){return l.lot===g.lot})[0];if(ll)ex.push({src:'Réception de marchandise',date:rr.date,prod:rr.prod||rr.label,detail:'Origine de l’ingrédient « '+g.name+' »'+(rr.supplier?' · '+rr.supplier:''),lot:g.lot,dlc:ll.dlc||'',who:rr.who||''})})})})});
+ D.productions.forEach(function(p){(p.items||[]).forEach(function(it){(it.ingr||[]).forEach(function(g){if(!g.lot||!m(g.lot))return;
+  D.releves.forEach(function(r){if(r.prodId!==p.id||String(r.label).toLowerCase().trim()!==String(it.name).toLowerCase().trim())return;(r.lots||[]).forEach(function(l){ex.push({src:MODS[r.module]||r.module,date:r.date,prod:r.label,detail:'Fabriqué avec « '+g.name+' » (lot '+g.lot+')',lot:l.lot,dlc:l.dlc||'',who:r.who||''})})})})})});
+ var sn={};ex.forEach(function(x){var k=[x.src,x.prod,x.lot,x.date,x.detail].join('|');if(!sn[k]&&!out.some(function(o){return o.src===x.src&&o.prod===x.prod&&o.lot===x.lot&&o.date===x.date&&o.detail===x.detail})){sn[k]=1;out.push(x)}});
  return out.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0})}
 var SCAN=null,ZXURL='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
 function scanStop(){var q=SCAN;SCAN=null;if(!q)return;q.on=false;try{if(q.stream)q.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}}
 function scanClose(){scanStop();var m=document.getElementById('modal');m.className='';m.innerHTML='';FORM=null}
-function scanDone(code){var c=String(code||'').trim();if(!c)return;scanClose();S.gq=c;render();toast('Lot lu : '+c)}
+function scanDone(code){var c=String(code||'').trim();if(!c)return;scanClose();if(S.screen==='scanner')S.sq=c;else S.gq=c;render();toast('Code lu : '+c)}
 function scanOpen(){var m=document.getElementById('modal');FORM={onSave:null};m.className='on';
  m.innerHTML='<div class="sheet" style="width:min(560px,100%)"><h2>Scanner un code-barres</h2><div class="sbody" style="min-height:0"><video id="scv" autoplay playsinline muted style="width:100%;border-radius:12px;background:#000;max-height:55vh"></video><p class="meta" id="scm" style="margin:8px 0 0">Cadrez le code-barres de l’étiquette.</p><div class="fields" style="margin-top:10px"><div><label class="f" for="scman">Ou saisissez le numéro de lot</label><input type="text" id="scman" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div></div><div class="sfoot"><button class="btn ghost" id="scX">Annuler</button><button class="btn primary" id="scOk">Chercher</button></div></div>';
  document.getElementById('scX').onclick=scanClose;
@@ -1626,7 +1657,7 @@ function render(){
  var ae=document.activeElement;FOCUS=ae&&ae.id&&a.contains(ae)&&(ae.tagName==='INPUT')?{id:ae.id,s:ae.selectionStart}:null;
  if(!S.profile)b=vWho();
  else{var sc=S.screen;
-  b=sc==='temp'?vTemp():sc==='clean'?vClean():sc==='plan'?vPlan():sc==='fab'?vFab():sc==='lotsearch'?vLotSearch():sc==='alertes'?vAlertes():sc==='exports'?vExports():sc==='atelier'?vAtelier():sc==='mods'?vMods():sc==='assist'?vAssist():sc==='ctrls'?vCtrls():sc==='embs'?vEmbs():sc==='emb'&&S.eq?vEmb():sc==='ings'?vIngs():sc==='recs'?vRecs():sc==='ing'&&S.ie?vIng():sc==='rec'&&S.re?vRec():sc==='fiches'?vFiches():sc==='timer'?vTimer():sc==='hist'?vHist():sc==='reception'?vReception():sc==='trace'?vTrace():sc==='etiq'?vLabels('etiq','Étiquettes produits'):sc==='congel'?vLabels('congel','Congélation produits'):sc==='dlc'?vDlc():sc==='gaz'?vCatalog('gaz','Gaz barquette','Touchez un plat pour enregistrer'):sc==='refroid'?vCatalog('refroid','Refroidissement','Touchez un plat pour enregistrer'):sc==='livraison'?vLivr():sc==='rapports'?vRapports():(sc==='mag'||sc==='magst'||sc==='magf')?vMagScr():vHome()}
+  b=sc==='temp'?vTemp():sc==='clean'?vClean():sc==='plan'?vPlan():sc==='fab'?vFab():sc==='lotsearch'?vLotSearch():sc==='alertes'?vAlertes():sc==='exports'?vExports():sc==='atelier'?vAtelier():sc==='mods'?vMods():sc==='assist'?vAssist():sc==='scanner'?vScanner():sc==='ctrls'?vCtrls():sc==='embs'?vEmbs():sc==='emb'&&S.eq?vEmb():sc==='ings'?vIngs():sc==='recs'?vRecs():sc==='ing'&&S.ie?vIng():sc==='rec'&&S.re?vRec():sc==='fiches'?vFiches():sc==='timer'?vTimer():sc==='hist'?vHist():sc==='reception'?vReception():sc==='trace'?vTrace():sc==='etiq'?vLabels('etiq','Étiquettes produits'):sc==='congel'?vLabels('congel','Congélation produits'):sc==='dlc'?vDlc():sc==='gaz'?vCatalog('gaz','Gaz barquette','Touchez un plat pour enregistrer'):sc==='refroid'?vCatalog('refroid','Refroidissement','Touchez un plat pour enregistrer'):sc==='livraison'?vLivr():sc==='rapports'?vRapports():(sc==='mag'||sc==='magst'||sc==='magf')?vMagScr():vHome()}
  var cur=S.profile?S.screen+(S.screen==='reception'&&S.supplier?'/'+S.supplier:''):'who',mc='';
  if(LASTSCR!==null&&cur!==LASTSCR){var ix=NAV.lastIndexOf(cur);if(ix>=0){NAV.length=ix+1;mc=' class="slide-l"'}else{NAV.push(cur);mc=' class="slide-r"'}}
  else if(LASTSCR===null)NAV=[cur];
@@ -1814,11 +1845,7 @@ function drawFlow(){
 var DEFAULT_FAV=[];
 function favList(){var r=(D.reglages||{}).favoris;return r&&Array.isArray(r.items)?r.items.slice():DEFAULT_FAV.slice()}
 async function favStore(l){var ok=await put('reglages','favoris',Object.assign({},(D.reglages||{}).favoris||{},{items:l,by:operator(),ts:Date.now()}));if(ok){D.reglages=D.reglages||{};D.reglages.favoris=Object.assign({},D.reglages.favoris||{},{items:l})}return ok}
-function recentProds(){var rows=[],seen={};
- D.releves.forEach(function(r){if(r.module==='trace'&&r.prod)rows.push({name:r.prod,ts:r.ts||0})});
- D.productions.forEach(function(p){(p.items||[]).forEach(function(it){if(it.name)rows.push({name:it.name,ts:p.ts||0,cat:it.cat||'',fabId:p.id})})});
- rows.sort(function(a,b){return b.ts-a.ts});
- return rows.filter(function(x){var k=x.name.toLowerCase().trim();if(seen[k])return false;seen[k]=1;return true}).slice(0,24)}
+
 function isFabName(k){if(!k)return false;if(D.catalogue.some(function(c){return (c.module==='prod'||c.module==='etiq')&&c.name&&c.name.toLowerCase().trim()===k}))return true;return D.productions.some(function(p){return (p.items||[]).some(function(it){return it.name&&it.name.toLowerCase().trim()===k})})}
 function srcFiches(name){var nk=String(name||'').toLowerCase().trim(),lp=latestProd(name);
  var all=D.releves.filter(function(r){if(r.module!=='trace')return false;var ds=(r.dishes&&r.dishes.length)?r.dishes:(r.dish?[r.dish]:[]);var pk=String(r.prod||'').toLowerCase().trim();if(pk===nk)return true;return ds.some(function(d){return String(d).toLowerCase().trim()===nk})&&!isFabName(pk)});
@@ -1845,8 +1872,8 @@ function fabNames(q){var seen={},out=[];function add(n,c){if(!n)return;var k=fav
  D.catalogue.forEach(function(c){if(c.module==='prod'||c.module==='etiq')add(c.name,c.cat)});
  q=favNrm(q);var m=[];out.forEach(function(x){var sc=smartMatch(x.name,q);if(sc>=0){x.sc=sc;m.push(x)}});
  m.sort(function(a,b){var la=latestProd(a.name),lb=latestProd(b.name);return a.sc-b.sc||(lb?lb.ts||0:0)-(la?la.ts||0:0)||a.name.localeCompare(b.name,'fr')});return m.slice(0,40)}
-function recentIngr(){var rows=[],seen={};D.releves.forEach(function(r){if(r.module==='trace'&&r.prod)rows.push({name:r.prod,ts:r.ts||0})});rows.sort(function(a,b){return b.ts-a.ts});return rows.filter(function(x){var k=x.name.toLowerCase().trim();if(seen[k])return false;seen[k]=1;return true}).slice(0,24)}
-function recentDishes(){var rows=[],seen={};D.productions.forEach(function(p){(p.items||[]).forEach(function(it){if(it.name)rows.push({name:it.name,ts:p.ts||0,fabId:p.id})})});rows.sort(function(a,b){return b.ts-a.ts});return rows.filter(function(x){var k=x.name.toLowerCase().trim();if(seen[k])return false;seen[k]=1;return true}).slice(0,24)}
+
+
 function assocName(name,cat,fabId){
  if(!fabId){var nk=name.toLowerCase().trim(),lp=D.productions.filter(function(p){return (p.items||[]).some(function(it){return it.name&&it.name.toLowerCase().trim()===nk})}).sort(function(x,y){return (y.ts||0)-(x.ts||0)})[0];if(lp){fabId=lp.id;if(!cat){var li=(lp.items||[]).filter(function(it){return it.name&&it.name.toLowerCase().trim()===nk})[0];cat=li&&li.cat||''}}}
  F.prod={id:'fav-'+sid(name),name:name};if(fabId)F.prod.fabId=fabId;F.label=name;F.itemName=name;F.itemCat=cat||'';
@@ -1936,8 +1963,8 @@ function fabTab(){
  return (F.srchOpen?'<div id="favbar" style="display:flex;gap:8px;margin-bottom:10px"><input type="search" id="favq" placeholder="Rechercher (ex. burger)" value="'+esc(F.favQ||'')+'" autocomplete="off" style="flex:1"><button class="btn" data-k="srchx" aria-label="Fermer la recherche" style="min-width:56px">✕</button></div>':'<div id="favbar" style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="btn" data-k="srch" aria-label="Rechercher" title="Rechercher" style="min-width:64px;min-height:52px;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button></div>')+((F.dishes&&F.dishes.length)?'<div class="selprod"><div style="margin-bottom:6px">Fabrications de cette fiche :</div>'+F.dishes.map(function(d){return '<button class="btn sm" data-k="dishdel" data-v="'+esc(d.name)+'" style="margin:0 6px 6px 0">'+esc(d.name)+' ✕</button>'}).join('')+'</div>':'')+(F.srcFab?'<div class="selprod">Traçabilité reprise de « '+esc(F.srcFab.name)+' » · '+F.srcFab.ids.length+' fiche'+(F.srcFab.ids.length>1?'s':'')+' · '+fmtTs(F.srcFab.ts)+'</div>':'')+(F.prod?'<div class="selprod">Ingrédient : '+esc(F.prod.name)+'</div>':'<p class="meta" style="margin:0 0 10px">Choisissez une recette (ou une fabrication), puis l’ingrédient photographié.</p>')+'<div id="favres">'+favRes()+'</div>'}
 function favRes(){
  var q=favNrm(F.favQ),favAll=favList(),fav=q?favAll.filter(function(x){return favNrm(x).indexOf(q)>-1}):favAll,cur=F.prod?F.prod.name.toLowerCase().trim():'',ed=!!F.favEdit,ff=favFabList();
- function isFav(n){return favAll.some(function(x){return x.toLowerCase().trim()===n.toLowerCase().trim()})}
- function isFF(n){return ff.some(function(x){return x.toLowerCase().trim()===n.toLowerCase().trim()})}
+ 
+ 
  function lastTxt(n){var lp=latestProd(n);if(!lp||!lp.ts)return '';var d=new Date(lp.ts);return 'Dernière : '+(dKey(d)===today()?'aujourd’hui':frd(dKey(d),{day:'2-digit',month:'2-digit'}))+' · '+hhmm(d)}
  var h=F.recipe?recHtml()+pjourHtml():pjourHtml()+recHtml();
  var tq=q.length>=2?q:(F.prod?favNrm(F.prod.name):'');
@@ -2309,7 +2336,9 @@ document.addEventListener('click',async function(ev){
    onSave:async function(x){if(!x[0]||x[1]===''||x[2]===''||x[3]==='')return false;var d={kind:e0.kind,name:x[0],min:parseFloat(x[1]),max:parseFloat(x[2]),limite:parseFloat(x[3]),ordre:eq?(eq.ordre||0):D.equipements.length+1};return put('equipements',eq?eq.id:sid(e0.kind+'-'+x[0]),d)}});return}
  /* catalogue */
  if(a==='rfprint'){rfPrint();return}
- if(a==='scan'){scanOpen();return}
+ if(a==='scan'||a==='scanx'){scanOpen();return}
+ if(a==='sqgo'){var sv=(document.getElementById('sqin')||{}).value||'';sv=sv.trim();if(sv.length<2){toast('Saisissez au moins 2 caractères');return}S.sq=sv;render();return}
+ if(a==='sqclr'){S.sq='';render();return}
  if(a==='rfpick'){var pk=rfList().filter(function(z){return z.key===v})[0];if(pk)rfSelOpen(pk.key,pk.name,'Production du jour');return}
  if(a==='rffin'){rfFinish();return}
  if(a==='rfcancel'){if(Object.keys(S.rfSel||{}).length){S.rfSel={};render();return}S.screen='home';S.edit=false;S.q='';S.supplier=null;S.recDone=[];render();return}
@@ -2320,8 +2349,8 @@ document.addEventListener('click',async function(ev){
   var rrec={id:rit.id,ts:rend,date:dKey(red),time:hhmm(red),module:'refroid',refId:'',label:rit.name,moment:'maintenant',momentLabel:'Maintenant',who:operator(),note:'Refroidissement automatique en cellule. Mise en cellule à '+hhmm(rsd)+' ('+(rit.trace?'fiche de traçabilité':'production')+'), sortie à '+hhmm(red)+' ('+rdur+' min). Validé par '+operator()+' à '+hhmm(new Date(rn))+'.',status:'ok',mesures:{dur:rdur},cellule:{debut:rit.start,fin:rend,auto:true}};
   var okr=await put('releves',rit.id,rrec);if(okr)toast('Refroidissement validé : '+rit.name+' (sortie '+hhmm(red)+')');return}
  if(a==='cellok'){var cx=D.refroidissements.filter(function(z){return z.id===v})[0];if(cx)cellDialog(cx,false);return}
- if(a==='tstop'){S.timers=S.timers.filter(function(t){return t.k!==v});render();return}
- if(a==='addItem'||a==='item'||a==='lab'||a==='liv'||a==='timer'){
+ 
+ if(a==='addItem'||a==='item'||a==='lab'||a==='liv'){
   var mod=S.screen,x=(a!=='addItem')?D.catalogue.filter(function(c){return c.id===v})[0]:null;
   if(a==='lab'&&!S.edit){openLabelPreview(mod,v);return}
   if((a==='addItem'||a==='lab')&&(mod==='etiq'||mod==='congel')){itemModal(mod,x);return}
@@ -2356,7 +2385,7 @@ document.addEventListener('click',async function(ev){
  /* traçabilité */
  if(a==='newTrace'){traceEntry();return}
  /* étiquettes */
- if(a==='labClear'){S.lab[S.screen]={};render();return}
+ 
  if(a==='labPrint'){openLabelPreview(S.screen,null,'print');return}
  if(a==='prSel'){openPrinters();return}
  /* DLC */
@@ -2579,7 +2608,7 @@ function openLabelPreview(mod,onlyId,run){
   var zt=m.querySelector('#ztest');if(zt)zt.onclick=async function(){var z=zpl('Étiquette test','DLC',frd(addDays(today(),3)),frd(today()),operator(),'TEST123',1,addDays(today(),3)),r=await zSend(z);toast(r.ok?'Étiquette test envoyée.':r.why==='ip'?'Indiquez d’abord l’adresse IP.':btWhy(r));if(!r.ok&&r.why==='net')zFile(z)}}
  async function save(){
   var btn=(this&&this.tagName)?this:null;if(btn)btn.disabled=true;var ok=true,nCell=0;
-  for(var i=0;i<items.length;i++){var r=items[i],c=calc(r),id=rid(),rec={id:id,ts:r.d.getTime(),date:r.fab,time:pad(r.d.getHours())+':'+pad(r.d.getMinutes()),module:mod,refId:'',label:r.x.name,moment:'maintenant',momentLabel:'Maintenant',who:operator(),note:'',status:'ok',qty:r.n,mention:r.mention,lots:[{lot:r.lot,dlc:c.dlc}],lotBete:r.bete||''};
+  for(var i=0;i<items.length;i++){var r=items[i],c=calc(r),id=rid(),rec={id:id,ts:r.d.getTime(),date:r.fab,time:pad(r.d.getHours())+':'+pad(r.d.getMinutes()),module:mod,refId:'',label:r.x.name,moment:'maintenant',momentLabel:'Maintenant',who:operator(),note:'',status:'ok',qty:r.n,mention:r.mention,lots:[{lot:r.lot,dlc:c.dlc}],lotBete:r.bete||'',prodId:(function(){var lp=latestProd(r.x.name);return lp?lp.id:''})()};
    ok=await put('releves',id,rec);if(!ok)break;
    if(r.cell&&mod==='etiq'){var t0=Date.now();await put('refroidissements',rid(),{open:true,name:r.x.name,cat:r.x.cat||'',lot:r.lot,lotBete:r.bete||'',qty:r.n,dlc:c.dlc||'',who:operator(),startTs:t0,endPlanned:t0+CELL_MIN*60000,recordId:id});nCell++}
    if(c.dlc)await put('dlc',rid(),{module:mod,name:r.x.name,cat:r.x.cat,fab:r.fab,dlc:c.dlc,lot:r.lot,lotBete:r.bete||'',qty:r.n,mention:r.mention,who:operator(),closed:false,recordId:id,ts:r.d.getTime()})}
